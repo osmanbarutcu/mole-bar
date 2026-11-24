@@ -49,6 +49,8 @@ A prebuilt zip is on the Releases page. It is ad-hoc signed and not notarized. O
 - Analyze: list view or treemap view. The Analyze and Large files lists export to CSV. You choose the path in the save dialog.
 - Apps: uninstall and orphan leftovers (`~/Library` leftovers of apps that are no longer installed). Items move to the Trash.
 - Tools: listening ports, outbound connections per process, Homebrew updates (check only, the command is copied to the clipboard).
+- Network tools: connection health (gateway, DNS, internet, captive portal), latency and packet-loss graph (1 hour, notification on high loss), Wi-Fi signal history, route tracing (traceroute), resolver and `/etc/hosts` view, local network devices (ARP table, does not scan the network). Latency and signal sampling run only while the card is visible. No root access needed.
+- System tools: SSH audit (weak `authorized_keys` keys, private keys with open permissions), certificate expiry check, Bluetooth device battery. All three are read-only.
 - A notification appears once when memory pressure turns critical. Clicking a notification opens the related page.
 - Optional update check against GitHub Releases. It is off by default.
 

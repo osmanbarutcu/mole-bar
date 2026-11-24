@@ -33,7 +33,19 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>NSAppleEventsUsageDescription</key><string>MoleBar, Çöp Kutusu'nu boşaltmak için Finder'a komut gönderir.</string>
     <key>NSLocationUsageDescription</key><string>MoleBar, bağlı Wi-Fi ağının adını (SSID) göstermek için konum iznini kullanır. Konum verisi okunmaz.</string>
     <key>NSLocationWhenInUseUsageDescription</key><string>MoleBar, bağlı Wi-Fi ağının adını (SSID) göstermek için konum iznini kullanır. Konum verisi okunmaz.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>MoleBar, yerel ağdaki cihazların adlarını göstermek için ters DNS sorgusu yapar. Ağ taranmaz.</string>
     <key>NSHighResolutionCapable</key><true/>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>captive.apple.com</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key><true/>
+                <key>NSIncludesSubdomains</key><false/>
+            </dict>
+        </dict>
+    </dict>
 </dict>
 </plist>
 PLIST

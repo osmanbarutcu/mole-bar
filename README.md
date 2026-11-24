@@ -52,6 +52,8 @@ Uygulama ad-hoc imzalıdır ve notarize edilmemiştir. İlk açılışta sağ t�
 - Analiz: liste veya treemap harita görünümü. Analiz ve Büyük dosyalar listesi CSV olarak kaydedilir. Kaydetme penceresinde yolu siz seçersiniz.
 - Uygulamalar: kaldırma ve yetim artıklar (kurulu uygulaması olmayan `~/Library` kalıntıları, Çöp Kutusu'na taşınır).
 - Araçlar: açık portlar, dış bağlantılar (süreç başına), Homebrew güncellemeleri (yalnızca denetim, komut panoya kopyalanır).
+- Ağ araçları: bağlantı sağlığı (ağ geçidi, DNS, internet, captive portal), gecikme ve paket kaybı grafiği (1 saat, yüksek kayıpta bildirim), Wi-Fi sinyal geçmişi, rota izleme (traceroute), çözümleyici ve `/etc/hosts` görünümü, yerel ağ cihazları (`arp` tablosu, ağı taramaz). Gecikme ve sinyal ölçümü yalnızca kart görünürken çalışır. Kök yetkisi gerekmez.
+- Sistem araçları: SSH denetimi (zayıf `authorized_keys` anahtarları, açık izinli özel anahtarlar), sertifika son kullanma denetimi, Bluetooth cihaz pili. Üçü de salt okunurdur.
 - Kritik bellek baskısında bir kez bildirim gelir. Bildirime tıklayınca ilgili sayfa açılır.
 - Bir uygulama 5 dakika kesintisiz toplam %90 üstü CPU kullanırsa bir kez bildirim gelir. Toplam, aynı adlı tüm süreçlerin toplamıdır ve tek çekirdek yüzdesiyle ölçülür. Uygulama eşiğin altına inince kural yeniden kurulur. Mac uyursa sayaç sıfırlanır. Ayarlar > Uyarılar kartından kapatılır.
 

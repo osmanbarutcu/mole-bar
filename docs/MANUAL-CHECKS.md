@@ -123,3 +123,17 @@ Developer ID sertifikası olmadığı için doğrulanmadı.
 2. Yeni etiket push edin: `git tag vX.Y.Z && git push --tags`.
 3. Beklenen: Release iş akışı noter adımlarını çalıştırır. Notlar "Developer ID imzalı ve noter onaylı sürüm" der.
 4. DMG'yi başka bir Mac'te açın. Beklenen: Gatekeeper uyarısı çıkmaz. `spctl -a -vvv -t install MoleBar.dmg` "accepted" der.
+
+## 15. Ağ ve sistem araçları (Araçlar sayfası)
+1. `./make-app.sh` çalıştırın. `plutil -p MoleBar.app/Contents/Info.plist | grep -A5 NSAppTransport` çalıştırın. Beklenen: `captive.apple.com` için `NSExceptionAllowsInsecureHTTPLoads` true.
+2. MoleBar.app'i açın. Araçlar sayfasında "Bağlantı sağlığı" kartında "Denetle" düğmesine basın. Beklenen: üç adım yeşil, "Bağlantı sağlıklı." İnternet adımı kırmızıysa ATS istisnası çalışmıyor.
+3. Captive portal olan bir ağda (otel Wi-Fi) aynı kartı çalıştırın. Beklenen: "Giriş sayfası bekleniyor." Gerçek portal yoksa Doğrulanmadı yazın.
+4. "Gecikme ve paket kaybı" kartını açık bırakın. 1 dakika bekleyin. Beklenen: iki satırda grafik oluşur.
+   Ağ geçidini engelleyip (örn. Wi-Fi'ı kapatıp) 40 saniye bekleyin. Beklenen: "Paket kaybı yüksek" bildirimi bir kez gelir. Ağı açınca kural yeniden kurulur. Doğrulanmadı.
+5. Paneli kapatın (başka yere tıklayın). Terminal'de `pgrep -x ping` çalıştırın, 30 saniye bekleyin, tekrar çalıştırın. Beklenen: kapalıyken yeni `ping` süreci çıkmaz. Çıkıyorsa `onWindowVisibility` çalışmıyor.
+6. Aynı denemeyi ana pencereyi kapatarak ve başka sayfaya geçerek tekrarlayın.
+7. "Wi-Fi sinyal geçmişi" kartını açın. Beklenen: dBm değeri ve grafik. SSID için Konum izni gerekir.
+8. "Rota izleme" kartına `1.1.1.1` yazın. Beklenen: atlama listesi, en çok 15 satır.
+9. "Yerel ağ cihazları", "Çözümleyici ve hosts", "SSH denetimi", "Sertifika son kullanma", "Bluetooth cihaz pili" kartlarını açın. Beklenen: veri gelir, hiçbir şey değişmez.
+10. Ayarlar'dan İngilizceyi seçin. Beklenen: dokuz kartın metni İngilizce.
+11. "Yerel ağ cihazları" kartında "Listele" düğmesine ilk basışta macOS Yerel Ağ izni sorar. İzin verin. Beklenen: adı olan cihazların adı görünür. İzni reddedin (Sistem Ayarları > Gizlilik > Yerel Ağ). Beklenen: liste adsız kalır, hata çıkmaz. Doğrulanmadı.
